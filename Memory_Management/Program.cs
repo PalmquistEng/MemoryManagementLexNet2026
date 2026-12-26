@@ -566,9 +566,9 @@ internal class Program
         // We use a Stack to reverse the text
         Stack<char> charStack = new Stack<char>();
 
-        foreach(char letter in text)
+        foreach(char character in text)
         {
-            charStack.Push(letter);
+            charStack.Push(character);
         }
 
         string reversedText = string.Empty;
@@ -820,13 +820,10 @@ internal class Program
         {
             Console.WriteLine("Strängen är INTE välformad.");
         }
-
-        
     }
 
     static bool CheckParentheses(string text)
     {
-        // TODO:
         // Använd en Stack<char> och en Dictionary<char, char>.
         //
         // Tips Dictionary:
@@ -839,9 +836,39 @@ internal class Program
         //
         // Fråga:
         // Varför är Dictionary + Stack bättre än bara Stack med if/else för matchningen?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar: Dictionary och Stack har varsin uppgift, Stack håller reda på öppna paranteser och dictionaryn vilken öppen resp. stängd parantes som hänger ihop " +
+            "med dictionaryn undviker man att skriva många if/else satser som ska matcha alla tre parantestyper");
 
-        return false;
+        Stack<char> activeParenthesis = new Stack<char>();
+
+        Dictionary<char, char> matchingParentheses = new Dictionary<char, char>
+        {
+            { ')', '(' },
+            { ']', '[' },
+            { '}', '{' }
+        };
+
+        foreach (char character in text)
+        {
+            // Add open parenthesis to the stack
+            if (matchingParentheses.ContainsValue(character))
+            {
+                activeParenthesis.Push(character);
+            }
+            // Check if the closing parenthesis matches the last opening parenthesis
+            else if (matchingParentheses.TryGetValue(character, out char expectedOpening))
+            {
+                if (activeParenthesis.Count == 0)
+                    return false;
+
+                char lastOpening = activeParenthesis.Pop();
+
+                if (lastOpening != expectedOpening)
+                    return false;
+            }
+        }
+
+        return activeParenthesis.Count == 0;
     }
 
     // ============================================================
