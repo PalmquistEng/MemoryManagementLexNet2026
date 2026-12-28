@@ -982,16 +982,15 @@ internal class Program
         Console.WriteLine();
         Console.WriteLine($"RecursiveOdd({n}) = {RecursiveOdd(n)}");
 
-        // TODO:
         // När du har implementerat metoderna nedan kan du avkommentera raderna.
 
-        // Console.WriteLine($"RecursiveEven({n}) = {RecursiveEven(n)}");
-        // Console.WriteLine($"IterativeEven({n}) = {IterativeEven(n)}");
-        // Console.WriteLine($"FactorialRecursive({n}) = {FactorialRecursive(n)}");
-        // Console.WriteLine($"SumRecursive({n}) = {SumRecursive(n)}");
-        // Console.WriteLine($"SumIterative({n}) = {SumIterative(n)}");
-        // Console.WriteLine($"FibonacciRecursive({n}) = {FibonacciRecursive(n)}");
-        // Console.WriteLine($"FibonacciIterative({n}) = {FibonacciIterative(n)}");
+        Console.WriteLine($"RecursiveEven({n}) = {RecursiveEven(n)}");
+        Console.WriteLine($"IterativeEven({n}) = {IterativeEven(n)}");
+        Console.WriteLine($"FactorialRecursive({n}) = {FactorialRecursive(n)}");
+        Console.WriteLine($"SumRecursive({n}) = {SumRecursive(n)}");
+        Console.WriteLine($"SumIterative({n}) = {SumIterative(n)}");
+        Console.WriteLine($"FibonacciRecursive({n}) = {FibonacciRecursive(n)}");
+        Console.WriteLine($"FibonacciIterative({n}) = {FibonacciIterative(n)}");
 
         Console.WriteLine();
         Console.WriteLine("Trace av rekursion:");
@@ -1003,19 +1002,20 @@ internal class Program
 
         // Fråga 1:
         // Vad är ett basfall?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: Ett basfall är ett villkor som avgör när rekursionen ska avslutas");
 
         // Fråga 2:
         // Varför måste en rekursiv metod ha ett basfall?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: Utan ett basfall kommer funktionen inte räkna ut ett slutvärde, utan anropa sig själv om och om igen tills minnet tar slut");
 
         // Fråga 3:
         // Vad händer på stacken när en metod anropar sig själv?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: Vid varje rekursivt anrop skapas en ny stack frame för metoden med nya parametrar och lokala variabler, de tidigare anropen ligger kvar i stacken.");
 
         // Fråga 4:
         // Vilken version är mest minnesvänlig: rekursion eller iteration? Varför?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: Iteration är mer minnesvänlig, vid rekursion skapas en stack frame med parametrar och variabler för varje rekursivt anrop, vilket ökar minnesanvändningen beroende på antalet rekursioner." +
+            "vid en iteration använder man en stack frame med samma variabler i metoden en gång");
     }
 
     static int RecursiveOdd(int n)
@@ -1035,7 +1035,6 @@ internal class Program
 
     static int RecursiveEven(int n)
     {
-        // TODO:
         // Om n <= 0, kasta ArgumentException med meddelandet "n måste vara större än 0."
         // Om n == 1, returnera 2.
         // Annars returnera RecursiveEven(n - 1) + 2.
@@ -1045,12 +1044,21 @@ internal class Program
         // RecursiveEven(2) = 4
         // RecursiveEven(3) = 6
 
-        return 0;
+        if (n <= 0)
+        {
+            throw new ArgumentException("n måste vara större än 0.");
+        }
+
+        if (n == 1)
+        {
+            return 2;
+        }
+
+        return RecursiveEven(n - 1) + 2;
     }
 
     static int IterativeEven(int n)
     {
-        // TODO:
         // Om n <= 0, kasta ArgumentException.
         // Använd en for-loop för att räkna fram det n:te jämna talet.
         //
@@ -1059,45 +1067,80 @@ internal class Program
         // IterativeEven(2) = 4
         // IterativeEven(3) = 6
 
-        return 0;
+        if (n <= 0)
+        {
+            throw new ArgumentException("n måste vara större än 0.");
+        }
+
+        int sum = 0;
+        for (int i = 0; i < n; i++)
+        {
+            sum += 2;
+        }
+
+        return sum;
     }
 
     static int FactorialRecursive(int n)
     {
-        // TODO:
         // Fakultet:
         // 5! = 5 * 4 * 3 * 2 * 1 = 120
         //
         // Om n < 0, kasta ArgumentException.
         // Om n == 0 eller n == 1, returnera 1.
         // Annars returnera n * FactorialRecursive(n - 1).
+        if (n < 0)
+        {
+            throw new ArgumentException("n måste vara större eller lika med 0.");
+        }
 
-        return 0;
+        if (n == 0 || n == 1)
+        {
+            return 1;
+        }
+
+        return n * FactorialRecursive(n - 1);
     }
 
     static int SumRecursive(int n)
     {
-        // TODO:
         // Summera alla tal från 1 till n med rekursion.
         //
         // SumRecursive(5)
         // = 5 + 4 + 3 + 2 + 1
         // = 15
+        if (n <= 0)
+        {
+            throw new ArgumentException("n måste vara större än 0.");
+        }
 
-        return 0;
+        if (n == 1)
+        {
+            return 1;
+        }
+
+        return n + SumRecursive(n-1);
     }
 
     static int SumIterative(int n)
     {
-        // TODO:
         // Summera alla tal från 1 till n med en loop.
+        if (n <= 0)
+        {
+            throw new ArgumentException("n måste vara större än 0.");
+        }
 
-        return 0;
+        int sum = 0;
+        for (int i=0; i<n; i++)
+        {
+            sum += (n-i);
+        }
+
+        return sum;
     }
 
     static int FibonacciRecursive(int n)
     {
-        // TODO:
         // Fibonacci:
         // 0, 1, 1, 2, 3, 5, 8, 13 ...
         //
@@ -1105,17 +1148,45 @@ internal class Program
         // Om n == 0, returnera 0.
         // Om n == 1, returnera 1.
         // Annars returnera FibonacciRecursive(n - 1) + FibonacciRecursive(n - 2).
+        if (n < 0)
+        {
+            throw new ArgumentException("n måste vara större än eller lika med 0.");
+        }
 
-        return 0;
+        if (n <= 1) // n = 0 or 1
+        {
+            return n;
+        }
+
+        return FibonacciRecursive(n - 1) + FibonacciRecursive(n - 2);
     }
 
     static int FibonacciIterative(int n)
     {
-        // TODO:
         // Implementera Fibonacci med loop.
         // Denna version ska vara mer minnesvänlig än den rekursiva.
 
-        return 0;
+        if (n < 0)
+        {
+            throw new ArgumentException("n måste vara större än eller lika med 0.");
+        }
+
+        if (n <= 1) // n = 0 or 1
+        {
+            return n;
+        }
+
+        int sum = 0 ;
+        int sumPrevious1 = 0;
+        int sumPrevious2 = 1;
+        for (int i=2; i<=n; i++)
+        {
+            sum = sumPrevious1 + sumPrevious2;
+            sumPrevious1 = sumPrevious2;
+            sumPrevious2 = sum;
+        }
+
+        return sum;
     }
 
     static int RecursiveOddWithTrace(int n)
@@ -1141,13 +1212,23 @@ internal class Program
 
         Console.WriteLine($"{indentation}RecursiveOddWithDepth({n})");
 
-        // TODO:
         // Lägg till basfall: om n == 1, skriv ut med indrag att basfallet nåtts och returnera 1.
         // Annars: anropa RecursiveOddWithDepth(n - 1, depth + 1) rekursivt.
         // Spara resultatet, skriv ut med indrag vad metoden returnerar, och returnera resultatet.
         // Jämför utskriften med RecursiveOddWithTrace — vad tillför indraget?
+        // Det blir tydligare att se rekursionens djup
 
-        return 0;
+        if (n == 1)
+        {
+            Console.WriteLine($"{indentation}Basfall nått. Returnerar 1.");
+            return 1;
+        }
+
+        int result = RecursiveOddWithDepth(n - 1, depth + 1);
+
+        Console.WriteLine($"{indentation}RecursiveOddWithDepth({n}) returnerar {result}");
+
+        return result;
     }
 
     // ============================================================
