@@ -809,7 +809,6 @@ internal class Program
         Console.WriteLine("Skriv en kodrad eller parentessträng:");
         string input = ReadLine;
 
-        //ToDo skriv koden för CheckParantheses
         bool isCorrect = CheckParentheses(input);
 
         if (isCorrect)
@@ -922,31 +921,35 @@ internal class Program
 
         // Fråga 1:
         // Varför ändras inte number1 när number2 ändras?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 1: Variablerna number1 och number2 är båda av värdetypen int. När int number2 = number1 körs kopieras värdet från number1 till number2. " +
+            "De blir då två separata variabler som innehåller var sitt värde. När number2 sedan ändras till 99 påverkas inte number1, eftersom variablerna inte delar på något värde eller någon referens.");
 
         // Fråga 2:
         // Varför ändras inte score1.Points när score2.Points ändras?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 2: score1 och score2 är båda av värdetypen struct. Propertien Points är av typen int, vilket också är en värdetyp. När score2 = score1 körs kopieras hela structens innehåll från score1 till score2." +
+            "Det innebär att värdet i Points kopieras. När score2.Points sedan ändras till 99 påverkas endast score2.Points, eftersom score1 och score2 är två separata instanser med egna kopior av värdet.");
 
         // Fråga 3:
         // Varför ändras product1.Stock när product2.Stock ändras?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 3: refScore1 och refScore2 är båda av referenstypen ScoreReference som är en class, när product2 = product1 körs kopieras referensen från refScore1 till refScore2. Båda variablerna pekar nu på samma objekt i heapen" +
+            "När sedan refScore2.Points = 99 körs ändras property Points i det gemensamma objektet. Eftersom refScore1 och refScore2 pekar på samma objekt kommer Points ha samma värde för båda variablerna");
 
         // Fråga 4:
         // Är Product en value type eller reference type?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 4: Det är en reference type");
 
         // Fråga 5:
         // Vad ligger på heapen i Product-exemplet?
-        Console.WriteLine("Svar 5: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 5: I heapen ligger ett objekt av typ Product med värdena KAF, Kaffe, 15, 0 som refereras av variablerna product1 och product2");
 
         // Fråga 6:
         // Vad innebär det att två variabler kan peka på samma objekt?
-        Console.WriteLine("Svar 6: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 6: Det innebär att båda variablerna innehåller en referens till samma objekt i minnet. Om objektet ändras via den ena variabeln kommer ändringen även att vara synlig när man använder den andra variabeln.");
 
         // Fråga 7:
         // Vad är skillnaden mellan stacken i minnet och Stack<T> som datastruktur?
-        Console.WriteLine("Svar 7: TODO - skriv ditt svar här");
+        Console.WriteLine("Svar 7: Stacken i minnet är en del av programmets minneshantering. Den hanterar metodanrop och lokal programdata under programkörning. Där lagras lokala variabler och objektreferenser. " +
+            "Stack<T> är en generisk datastruktur för att lagra en samling element enligt principen LIFO. Den har också egna metoder för att hantera data");
     }
 
     #endregion
