@@ -25,7 +25,6 @@ internal class Program
 
     static void Main(string[] args)
     {
-        //ToDo implementera 
         SeedProducts();
 
         bool running = true;
@@ -59,7 +58,8 @@ internal class Program
 
                 case MenuConstants.GetBetterPrice:
                     Console.Write("Ange produktkod: ");
-                    GetPriceBetter(ReadLine.ToUpper());
+                    decimal price = GetPriceBetter(ReadLine.ToUpper());
+                    Console.WriteLine($"Price: {price}");
                     break;
 
                 case MenuConstants.AddCustomerToQueue:
@@ -344,10 +344,10 @@ internal class Program
         Console.WriteLine("Svar: Dictionary lösningen är enklare att lägga till nya produkter, snabbare att söka i med stora mängder data samt skapar mindre kod.");
 
         Dictionary<string, decimal> priceLookup = new Dictionary<string, decimal>();
-        priceLookup.Add("KAF", 15);
-        priceLookup.Add("TE", 12);
-        priceLookup.Add("BUL", 18);
-        priceLookup.Add("MCK", 35);
+        priceLookup.Add("KAF", 15m);
+        priceLookup.Add("TE", 12m);
+        priceLookup.Add("BUL", 18m);
+        priceLookup.Add("MCK", 35m);
 
         bool productExists = priceLookup.TryGetValue(code.ToUpper(), out decimal price);
 
