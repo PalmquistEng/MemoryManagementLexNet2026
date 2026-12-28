@@ -1245,6 +1245,7 @@ internal class Program
         if (logMessages.Count == 0)
         {
             Console.WriteLine("Inga logmeddelanden att spara");
+            return;
         }
 
         string filePath = @"C:\Users\fredrik\logg.txt";
