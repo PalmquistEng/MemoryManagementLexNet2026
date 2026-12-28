@@ -375,9 +375,7 @@ internal class Program
     // ============================================================
 
     static void AddCustomerToQueue()
-    {
-        // Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
-        
+    {   
         // Läs in kundens namn (använd InputHelpers.ReadString).
         // Skapa ett Customer-objekt med namnet.
         // Lägg kunden i customerQueue med Enqueue.
@@ -464,7 +462,6 @@ internal class Program
 
     static void SellProduct()
     {
-        // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
         // Läs in produktkod.
@@ -1237,7 +1234,6 @@ internal class Program
 
     static void SaveLogToFile()
     {
-        // TODO:
         // Kontrollera om logMessages är tom — skriv meddelande om den är det.
         // Annars: spara alla loggmeddelanden till en fil som heter "logg.txt".
         // Skriv ut hur många rader som sparades och var filen finns.
@@ -1246,7 +1242,15 @@ internal class Program
         // File.WriteAllLines("logg.txt", logMessages);
         // Console.WriteLine($"Sparade {logMessages.Count} rader till logg.txt");
 
-        Console.WriteLine("TODO: Implementera SaveLogToFile.");
+        if (logMessages.Count == 0)
+        {
+            Console.WriteLine("Inga logmeddelanden att spara");
+        }
+
+        string filePath = @"C:\Users\fredrik\logg.txt";
+        File.WriteAllLines(filePath, logMessages);
+
+        Console.WriteLine($"Sparade {logMessages.Count} rader till {filePath}");
     }
 
     #endregion
